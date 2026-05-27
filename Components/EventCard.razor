@@ -1,0 +1,44 @@
+@using EventEase.Models
+
+@if (Event is null)
+{
+    <div class="alert alert-warning">
+        Missing event data
+    </div>
+}
+else
+{
+    <div class="card m-3 p-3 shadow-sm">
+
+        <h3>
+            @(string.IsNullOrWhiteSpace(Event.EventName)
+                ? "Unnamed Event"
+                : Event.EventName)
+        </h3>
+
+        <p>
+            <strong>Date:</strong>
+            @(Event.EventDate == default
+                ? "Date Pending"
+                : Event.EventDate.ToShortDateString())
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            @(string.IsNullOrWhiteSpace(Event.Location)
+                ? "Location TBD"
+                : Event.Location)
+        </p>
+
+        <NavLink class="btn btn-primary"
+                 href="@($"/eventdetails/{Event.Id}")">
+            View Details
+        </NavLink>
+
+    </div>
+}
+
+@code {
+    [Parameter]
+    public EventModel Event { get; set; } = new();
+}

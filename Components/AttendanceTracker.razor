@@ -1,0 +1,18 @@
+@using EventEase.Services
+@inject SessionService SessionService
+
+<div class="card p-3 mt-3">
+
+    <h4>Attendance Tracker</h4>
+
+    <p>
+        Registered User:
+        <strong>@(SessionService?.UserName ?? "Guest")</strong>
+    </p>
+
+    <p>
+        Events Registered:
+        <strong>@(SessionService?.RegisteredEvents ?? 0)</strong>
+    </p>
+
+</div>

@@ -1,0 +1,38 @@
+@page "/eventdetails/{Id:int}"
+
+<h1>Event Details</h1>
+
+
+@if (eventExists)
+{
+    <p>Viewing event ID: @Id</p>
+
+    <NavLink class="btn btn-success"
+             href="/register">
+        Register
+    </NavLink>
+}
+else
+{
+    <div class="alert alert-danger">
+        Event not found.
+    </div>
+
+    <NavLink class="btn btn-secondary"
+             href="/events">
+        Return to Events
+    </NavLink>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private bool eventExists;
+
+    protected override void OnParametersSet()
+    {
+        eventExists = Id > 0 && Id <= 3;
+    }
+}

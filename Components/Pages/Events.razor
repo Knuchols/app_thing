@@ -1,0 +1,52 @@
+@page "/events"
+
+@using EventEase.Models
+@using EventEase.Components
+
+<h1>Upcoming Events</h1>
+
+<AttendanceTracker />
+
+@if (events.Count == 0)
+{
+    <p>Loading events...</p>
+}
+else
+{
+    @foreach (var evt in events)
+    {
+        <EventCard @key="evt.Id" Event="evt" />
+    }
+}
+
+@code {
+    private List<EventModel> events = new();
+
+    protected override void OnInitialized()
+    {
+        events = new List<EventModel>
+        {
+            new EventModel
+            {
+                Id = 1,
+                EventName = "Tech Conference 2026",
+                EventDate = new DateTime(2026, 6, 15),
+                Location = "New York"
+            },
+            new EventModel
+            {
+                Id = 2,
+                EventName = "Leadership Summit",
+                EventDate = new DateTime(2026, 7, 10),
+                Location = "Chicago"
+            },
+            new EventModel
+            {
+                Id = 3,
+                EventName = "Startup Expo",
+                EventDate = new DateTime(2026, 8, 5),
+                Location = "San Francisco"
+            }
+        };
+    }
+}
